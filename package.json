@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"No tests available\"",
-    "start": "fastify start -l info app.js",
+    "start": "fastify start -l info -a 0.0.0.0 -p 3000 app.js",
     "dev": "fastify start -w -l info -P app.js"
   },
   "keywords": [],
