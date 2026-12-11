@@ -15,7 +15,7 @@ concurrency:
   group: deploy-${{ github.repository }}-${{ github.ref }}
   cancel-in-progress: false
 env:
-  IMAGE: docker.io/${{ vars.DOCKERHUB_USERNAME }}/order-service
+  IMAGE: docker.io/${{ secrets.DOCKER_USER }}/order-service
   COMPONENT: order-service
   NAMESPACE: ${{ vars.AKS_NAMESPACE }}
 jobs:
@@ -27,8 +27,8 @@ jobs:
         run: node --test checkout.test.js
       - name: Log in to Docker Hub
         env:
-          DOCKER_TOKEN: ${{ secrets.DOCKERHUB_PASSWORD }}
-          DOCKER_USER: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKER_TOKEN: ${{ secrets.DOCKER_PASSWORD }}
+          DOCKER_USER: ${{ secrets.DOCKER_USER }}
         run: echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USER" --password-stdin
       - name: Build and push commit-tagged image
         run: |
